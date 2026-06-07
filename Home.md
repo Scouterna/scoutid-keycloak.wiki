@@ -1,9 +1,52 @@
-# About ScoutID
-ScoutID is a service meant to tie together the digital infrastructure of Scouterna - Guides and Scouts of Sweden. By allowing members to use their password from our member management system [Scoutnet](https://scoutnet.se) we can create a digital ecosystem of services making it easier to be a scout, scout leader, or manage a scout group (scoutkår). [Read more about Scouterna's digital services here.](https://www.scouterna.se/scout-ledare-kar/leda-kar/etjanster/)
+# ScoutID — Integrator Wiki
 
-## About ScoutID Keycloak
+ScoutID is the identity service of [Scouterna](https://www.scouterna.se/) — Guides and Scouts of Sweden. It lets members sign in using their credentials from [Scoutnet](https://scoutnet.se), the national membership management system, giving scouts, leaders, and group administrators a single login across all digital services in the scout ecosystem. [Read more about Scouterna's digital services here.](https://www.scouterna.se/scout-ledare-kar/leda-kar/etjanster/)
 
-ScoutID Keycloak is a set of repositories used to run ScoutID as plugins in a Keycloak environment. Its purpose is the same as the earlier ScoutID adapted on SimpleSAMLphp,and aims to be a full-featured replacement with a more stable dependency base and better possibilities for future development of new features.
+ScoutID is built on [Keycloak](https://www.keycloak.org/) and supports both **OpenID Connect (OIDC)** and **SAML 2.0**. It replaces the earlier ScoutID implementation based on SimpleSAMLphp, with a more stable dependency base and better foundations for future development.
 
-## About this wiki
-This wiki is aimed at integrators, that is developers and administrators interested in using ScoutID for their service. Some some pages are aimed at scout group managers setting up standard tools and therefore not assuming technical knowledge. Other pages are for developers with a deeper knowledge of OIDC or SAML, writing login flows for custom applications.
+## Who this wiki is for
+
+This wiki is aimed at **integrators** — anyone who wants to add ScoutID login to a service or tool. That includes:
+
+- **Developers** building new applications or adding ScoutID as a login option to an existing one
+- **Group admins** (kåradmin) setting up ScoutID for standard tools like Google Workspace or Microsoft 365
+
+Some pages assume familiarity with OIDC or SAML. The guides under Group Admins are written for a less technical audience and will eventually be available in Swedish.
+
+## Requesting a client
+
+ScoutID does not yet offer self-service client registration. To connect your service, send an email to **scoutid@scouterna.se** with the following information:
+
+- **Service name** — what your application is called
+- **Contact person** — name and email
+- **Protocol** — OIDC or SAML
+- **Redirect URI(s)** — the callback URL(s) your application will use
+- **Scopes needed** — which user data you need (see [ScoutID Data Reference](ScoutID-Data-Reference))
+- **Brief description** — what the service does and who will use it
+
+You will receive a client ID and secret (for OIDC confidential clients) or the necessary SAML metadata.
+
+> Self-service registration for standard setups is planned for the future.
+
+## Environments
+
+| Environment | Base URL |
+|---|---|
+| Development | `https://dev.id.scouterna.se` |
+| Production | `https://id.scouterna.se` *(not yet live)* |
+
+The development environment is available for testing. All examples in this wiki use the development base URL.
+
+## Wiki pages
+
+**For developers:**
+- [OIDC Integration](OIDC-Integration) — endpoints, flows, and client setup
+- [SAML Integration](SAML-Integration) — SAML 2.0 setup via Keycloak
+- [ScoutID Data Reference](ScoutID-Data-Reference) — scopes, claims, and the memberships object
+- [Advanced Topics](Advanced-Topics) — custom `sub`, IdP hints, session time tradeoffs
+
+**For group admins:**
+- [Google Workspace](Google-Workspace)
+- [Microsoft 365](Microsoft-365)
+- [Joomla](Joomla)
+- [Photoprism](Photoprism)
