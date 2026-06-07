@@ -1,5 +1,5 @@
-# Welcome to the scoutid-keycloak wiki!
-ScoutID is a service meant to tie together the digital infrastructure of Scouterna - Guides and Scouts of Sweden. By allowing members to use their password from our member management system [Scoutnet](https://scoutnet.se) we can create a digital ecosystem of services making it easier to be a scout, scout leader, or manage a scout group (scoutkår). [Read more about Scouternas digital services here.](https://www.scouterna.se/scout-ledare-kar/leda-kar/etjanster/)
+# About ScoutID
+ScoutID is a service meant to tie together the digital infrastructure of Scouterna - Guides and Scouts of Sweden. By allowing members to use their password from our member management system [Scoutnet](https://scoutnet.se) we can create a digital ecosystem of services making it easier to be a scout, scout leader, or manage a scout group (scoutkår). [Read more about Scouterna's digital services here.](https://www.scouterna.se/scout-ledare-kar/leda-kar/etjanster/)
 
 ## About ScoutID Keycloak
 
