@@ -14,7 +14,7 @@ This wiki is aimed at **integrators** — anyone who wants to add ScoutID login 
 Some pages assume familiarity with OIDC or SAML. The guides under Group Admins are written for a less technical audience and will eventually be available in Swedish.
 
 ## Requesting a client
-
+**We plan to open up for registration in September 2026. Until then you are recommended to use the development configuration locally, following instructions in the [scoutid-keycloak-provider](https://github.com/Scouterna/scoutid-keycloak-provider/tree/main) repository.**
 ScoutID does not yet offer self-service client registration. To connect your service, send an email to **scoutid@scouterna.se** with the following information:
 
 - **Service name** — what your application is called
