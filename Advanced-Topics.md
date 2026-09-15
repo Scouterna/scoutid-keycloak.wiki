@@ -2,7 +2,7 @@
 
 ## Using the Scoutnet member number as `sub`
 
-By default, ScoutID assigns each user a Keycloak-generated UUID as their `sub` (subject identifier). This is stable and unique, but opaque — you cannot predict it before a user first logs in.
+By default, ScoutID assigns each user a Keycloak-generated UUID as their `sub` (subject identifier). This is unique and expected to be stable, but opaque — you cannot predict it before a user first logs in.
 
 Some applications need a predictable identifier, for example to pre-populate user records from Scoutnet data before anyone has logged in, or to correlate users across systems that already know member numbers. In these cases, you can request a mapper that substitutes the Scoutnet member number as `sub`.
 
