@@ -11,7 +11,9 @@ ScoutID extends the standard OIDC scopes `profile`, `email`, and `phone` with sc
 | Claim | Type | Description |
 |---|---|---|
 | `sub` | string | Keycloak-generated UUID identifying the user. We expect this to be immutable, but we cannot guarantee it over time. The member number is the stable identifier. See [Advanced Topics](Advanced-Topics) if you need a predictable value. |
-| `preferred_username` | string | Always in the format `scoutnet\|<member_no>`, e.g. `scoutnet\|9876543`. |
+| `preferred_username` | string | Always in the format `<member_no>@scoutnet`, e.g. `9876543@scoutnet`. |
+
+Note that preferred_username was `scoutnet\|9876543` in versions of the provider prior to v0.14.0.
 
 ### `profile`
 
