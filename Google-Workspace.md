@@ -35,7 +35,7 @@ ScoutID will configure the connection and send you back:
 | SSO profile name | ScoutID (or any name you prefer) |
 | Client ID | *(from ScoutID, see Step 1)* |
 | Client secret | *(from ScoutID, see Step 1)* |
-| Issuer URL | `https://dev.id.scouterna.se` |
+| Issuer URL | `https://id.scouterna.se` |
 | Change password URL | `https://scoutnet.se/f/request_password` |
 
 4. Save the profile. Google will display a **Redirect URI** — copy it.
