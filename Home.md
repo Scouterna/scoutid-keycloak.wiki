@@ -32,10 +32,10 @@ You will receive a client ID and secret (for OIDC confidential clients) or the n
 
 | Environment | Base URL |
 |---|---|
-| Development | `https://dev.id.scouterna.se` |
-| Production | `https://id.scouterna.se` *(not yet live)* |
+| Development | `https://dev1.id.scouterna.se/realms/scoutid/` |
+| Production | `https://id.scouterna.se/realms/scoutid/` |
 
-The development environment is available for testing. All examples in this wiki use the development base URL.
+The development environment is available for testing. Once we have verified the client type, we are ready to set it up on the production environment. See below for standard environments that we support right away.
 
 ## Wiki pages
 
