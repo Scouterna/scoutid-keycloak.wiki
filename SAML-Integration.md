@@ -51,6 +51,7 @@ The following user attributes can be mapped to SAML assertions. Specify which on
 | `scoutnet_member_no` | `profile` | |
 | `email` | `email` | See note in [ScoutID Data Reference](ScoutID-Data-Reference#email) |
 | `scouterna_email` | `email` | Only present for some users |
+| `group_email_XXX` | `email` | If created for the scoutgroup |
 | `alt_email` | `email` | Only present for some users |
 | `phone_number` | `phone` | |
 
