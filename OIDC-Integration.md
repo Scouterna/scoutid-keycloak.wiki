@@ -7,21 +7,21 @@ Before you start, make sure you have [requested a client](Home#requesting-a-clie
 ## Discovery
 
 ScoutID publishes a standard OIDC discovery document at:
+| Environment | Base URL |
+|---|---|
+| Development | `https://dev1.id.scouterna.se/realms/scoutid/.well-known/openid-configuration` |
+| Production | `https://id.scouterna.se/realms/scoutid/.well-known/openid-configuration` |
 
-```
-https://dev.id.scouterna.se/realms/scoutnet/.well-known/openid-configuration
-```
-
-Most OIDC libraries can auto-configure from this URL. When production goes live the base URL changes to `https://id.scouterna.se` — everything else stays the same.
+Most OIDC libraries can auto-configure from this URL.
 
 ## Endpoints
 
 | Endpoint | URL |
 |---|---|
-| Authorization | `https://dev.id.scouterna.se/realms/scoutnet/protocol/openid-connect/auth` |
-| Token | `https://dev.id.scouterna.se/realms/scoutnet/protocol/openid-connect/token` |
-| UserInfo | `https://dev.id.scouterna.se/realms/scoutnet/protocol/openid-connect/userinfo` |
-| End session | `https://dev.id.scouterna.se/realms/scoutnet/protocol/openid-connect/logout` |
+| Authorization | `https://id.scouterna.se/realms/scoutid/protocol/openid-connect/auth` |
+| Token | `https://id.scouterna.se/realms/scoutid/protocol/openid-connect/token` |
+| UserInfo | `https://id.scouterna.se/realms/scoutid/protocol/openid-connect/userinfo` |
+| End session | `https://id.scouterna.se/realms/scoutid/protocol/openid-connect/logout` |
 
 ## Client types
 
@@ -36,7 +36,7 @@ Use this for applications where the client secret can be kept private — typica
 Authorization request:
 
 ```
-GET https://dev.id.scouterna.se/realms/scoutnet/protocol/openid-connect/auth
+GET https://id.scouterna.se/realms/scoutid/protocol/openid-connect/auth
   ?client_id=YOUR_CLIENT_ID
   &redirect_uri=https://yourapp.example.com/callback
   &response_type=code
@@ -47,7 +47,7 @@ GET https://dev.id.scouterna.se/realms/scoutnet/protocol/openid-connect/auth
 Token exchange:
 
 ```
-POST https://dev.id.scouterna.se/realms/scoutnet/protocol/openid-connect/token
+POST https://id.scouterna.se/realms/scoutid/protocol/openid-connect/token
 Content-Type: application/x-www-form-urlencoded
 
 grant_type=authorization_code
@@ -73,7 +73,7 @@ Generate a PKCE pair before the authorization request:
 Authorization request:
 
 ```
-GET https://dev.id.scouterna.se/realms/scoutnet/protocol/openid-connect/auth
+GET https://id.scouterna.se/realms/scoutid/protocol/openid-connect/auth
   ?client_id=YOUR_CLIENT_ID
   &redirect_uri=https://yourapp.example.com/callback
   &response_type=code
@@ -86,7 +86,7 @@ GET https://dev.id.scouterna.se/realms/scoutnet/protocol/openid-connect/auth
 Token exchange:
 
 ```
-POST https://dev.id.scouterna.se/realms/scoutnet/protocol/openid-connect/token
+POST https://id.scouterna.se/realms/scoutid/protocol/openid-connect/token
 Content-Type: application/x-www-form-urlencoded
 
 grant_type=authorization_code
@@ -118,4 +118,4 @@ Keep in mind that membership data (roles, groups) in a token reflects what Scout
 
 ## Local development and testing
 
-The development environment at `dev.id.scouterna.se` is available for testing against a real ScoutID instance. If you want to run a fully local setup instead, the [scoutid-keycloak-provider repository](https://github.com/Scouterna/scoutid-keycloak-provider) includes a Docker Compose setup with a pre-configured test client.
+The development environment at `dev1.id.scouterna.se` is available for testing against a real ScoutID instance. If you want to run a fully local setup instead, the [scoutid-keycloak-provider repository](https://github.com/Scouterna/scoutid-keycloak-provider) includes a Docker Compose setup with pre-configured provider settings.
