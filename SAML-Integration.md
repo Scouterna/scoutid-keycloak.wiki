@@ -7,23 +7,21 @@ Before you start, make sure you have [requested a client](Home#requesting-a-clie
 ## IdP metadata
 
 Import the ScoutID SAML metadata into your service provider from:
-
-```
-https://dev.id.scouterna.se/realms/scoutnet/protocol/saml/descriptor
-```
+| Environment | Metadata URL |
+|---|---|
+| Development | `https://dev1.id.scouterna.se/realms/scoutid/protocol/saml/descriptor` |
+| Production | `https://id.scouterna.se/realms/scoutid/protocol/saml/descriptor` |
 
 This document contains the entity ID, signing certificate, SSO endpoint, and SLO endpoints. Most SAML libraries and platforms accept a metadata URL directly.
-
-When production goes live the base URL changes to `https://id.scouterna.se` — the path stays the same.
 
 ## Key endpoints
 
 | Endpoint | URL |
 |---|---|
-| SSO (HTTP-POST) | `https://dev.id.scouterna.se/realms/scoutnet/protocol/saml` |
-| SSO (HTTP-Redirect) | `https://dev.id.scouterna.se/realms/scoutnet/protocol/saml` |
-| SLO | `https://dev.id.scouterna.se/realms/scoutnet/protocol/saml` |
-| Entity ID | `https://dev.id.scouterna.se/realms/scoutnet` |
+| SSO (HTTP-POST) | `https://id.scouterna.se/realms/scoutid/protocol/saml` |
+| SSO (HTTP-Redirect) | `https://id.scouterna.se/realms/scoutid/protocol/saml` |
+| SLO | `https://id.scouterna.se/realms/scoutid/protocol/saml` |
+| Entity ID | `https://id.scouterna.se/realms/scoutid` |
 
 > AuthnRequests must be signed (`WantAuthnRequestsSigned` is set to `true` in the IdP metadata).
 
@@ -33,12 +31,10 @@ The following NameID formats are supported:
 
 | Format | Notes |
 |---|---|
-| `persistent` | A stable opaque identifier for the user. Consistent across sessions. |
-| `transient` | A temporary identifier, different each session. Use when you do not need to recognise returning users. |
-| `unspecified` | Let the IdP choose. |
-| `emailAddress` | **Not recommended.** ScoutID does not use email as a primary identifier — a user may have multiple addresses and they can change. |
-
-For most integrations, **`persistent`** is the right choice. If your application needs to identify users by their Scoutnet member number (for example to pre-populate records or correlate with other Scoutnet-based systems), request this via [Advanced Topics](Advanced-Topics) — a mapper can be configured to use the member number as the NameID value instead of the default opaque ID.
+| `username` | By default this will be on format [memberno]@scoutnet. See [Advanced Topics](Advanced-Topics) if you want just [memberno]. |
+| `email` | ScoutID does not use email as a primary identifier — a user may have multiple addresses and they can change. In some cases, it might be useful to overwrite this with a specific scout group (scoutkår) email address. See [Advanced Topics](Advanced-Topics).|
+| `transient` | A temporary, randomly generated identifier that changes with every single authentication session. Useful for access control not binding to client users. |
+| `persistent` | A semi-persistent identifier randomly generated per user. Can be overwritten with member number on request. Note: traditional identity providers offer this as truly persistent. We do not promise this, the member number is the only persistent variable. |
 
 ## Available attributes
 
