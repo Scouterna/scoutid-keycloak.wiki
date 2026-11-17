@@ -9,6 +9,7 @@ ScoutID is built on [Keycloak](https://www.keycloak.org/) and supports both **Op
 > to simplify setup with new services. However, we make two major deviations:
 > - Email is not unique per user.
 > - OIDC sub cannot be guaranteed to be persistent.
+>
 > In both cases the solution is to use our member id that is unique and persistent.
 > Most implementations allow matching on username or arbitrary fields, but for those
 > that do not we have implemented workarounds, described in this wiki.
