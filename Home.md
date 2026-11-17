@@ -4,6 +4,17 @@ ScoutID is the identity service of [Scouterna](https://www.scouterna.se/) — Gu
 
 ScoutID is built on [Keycloak](https://www.keycloak.org/) and supports both **OpenID Connect (OIDC)** and **SAML 2.0**. It replaces the earlier ScoutID implementation based on SimpleSAMLphp, with a more stable dependency base and better foundations for future development.
 
+> [!TIP]
+> This implementation tries to stay close to Keycloak OIDC and SAML best practices
+> to simplify setup with new services. However, we make two major deviations:
+> - Email is not unique per user.
+> - OIDC sub cannot be guaranteed to be persistent.
+> In both cases the solution is to use our member id that is unique and persistent.
+> Most implementations allow matching on username or arbitrary fields, but for those
+> that do not we have implemented workarounds, described in this wiki.
+> Additionally, there is no standard for access and membership structures,
+> so we define our own and add as optional field.
+
 ## Who this wiki is for
 
 This wiki is aimed at **integrators** — anyone who wants to add ScoutID login to a service or tool. That includes:
