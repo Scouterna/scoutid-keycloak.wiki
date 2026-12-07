@@ -45,6 +45,12 @@ Once ScoutID confirms the redirect URI has been added, the SSO connection is act
 
 ---
 
+## Step 2.5 for legacy users: Swap the old SSO idP profile
+
+If you already have a SSO SAML setup using legacy ScoutID, you need to make sure that you disable the existing profile, and choose the newly created OIDC profile instead. You do this under **Security** → **Authentication** → **SSO with third-party IdP** on your Google Workspace admin page.
+
+---
+
 ## Step 3 — Set up user synchronisation
 
 SSO lets existing Google accounts sign in via ScoutID, but it does not automatically create accounts for your members. For that, use [Google-Scoutnet-synk](https://github.com/Scouterna/Google-Scoutnet-synk) — a tool maintained by Scouterna that syncs members from Scoutnet to Google Workspace.
