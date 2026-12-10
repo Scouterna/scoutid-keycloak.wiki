@@ -41,7 +41,7 @@ ScoutID will configure the connection and send you back:
 4. Save the profile. Google will display a **Redirect URI** — copy it.
 5. Send the Redirect URI back to **scoutid@scouterna.se** so it can be registered on the ScoutID side.
 
-Once ScoutID confirms the redirect URI has been added, the SSO connection is active.
+Once ScoutID confirms the redirect URI has been added, the SSO connection is active and ready to be activated given that you have a user synchronisation, see step 3.
 
 ---
 
