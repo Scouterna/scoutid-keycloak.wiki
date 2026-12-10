@@ -45,7 +45,7 @@ Once ScoutID confirms the redirect URI has been added, the SSO connection is act
 
 ---
 
-## Step 3 — Activate your SSO pofile
+## Step 3 — Activate your SSO profile
 
 After the setup is complete, you need to activate the newly created SSO profile. You do this under **Security** → **Authentication** → **SSO with third-party IdP** under **Manage SSO** on your Google Workspace admin page. You this via the prompted **SSO profile assignment** setup, choose you OIDC profile, leave the settings on the next step untouched and then hit save.
 
