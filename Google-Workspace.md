@@ -41,17 +41,22 @@ ScoutID will configure the connection and send you back:
 4. Save the profile. Google will display a **Redirect URI** — copy it.
 5. Send the Redirect URI back to **scoutid@scouterna.se** so it can be registered on the ScoutID side.
 
-Once ScoutID confirms the redirect URI has been added, the SSO connection is active and ready to be activated given that you have a user synchronisation, see step 3.
+Once ScoutID confirms the redirect URI has been added, the SSO connection is active and ready to be activated given that you have a user synchronisation, see step 4.
 
 ---
 
-## Step 2.5 for legacy users: Swap the old SSO idP profile
+## Step 3 Activate your SSO pofile
 
-If you already have a SSO SAML setup using legacy ScoutID, you need to make sure that you disable the existing profile, and choose the newly created OIDC profile instead. You do this under **Security** → **Authentication** → **SSO with third-party IdP** on your Google Workspace admin page.
+After the setup is complete, you need to activate the newly created SSO profile. You do this under **Security** → **Authentication** → **SSO with third-party IdP** under **Manage SSO** on your Google Workspace admin page. You this via the prompted **SSO profile assignment** setup, choose you OIDC profile, leave the settings on the next step untouched and then hit save.
+
+### For legacy ScoutID users: Swap the old SSO SAML profile
+
+If you already have a SSO SAML setup using legacy ScoutID, you need to make sure that you disable the existing profile, and choose the newly created OIDC profile instead. You do this under **Security** → **Authentication** → **SSO with third-party IdP** under **Manage SSO** on your Google Workspace admin page. 
+How exactly this is done differ slighly depending on the method used for your old SAML setup, but should be pretty straight forward.
 
 ---
 
-## Step 3 — Set up user synchronisation
+## Step 4 — Set up user synchronisation
 
 SSO lets existing Google accounts sign in via ScoutID, but it does not automatically create accounts for your members. For that, use [Google-Scoutnet-synk](https://github.com/Scouterna/Google-Scoutnet-synk) — a tool maintained by Scouterna that syncs members from Scoutnet to Google Workspace.
 
